@@ -3,9 +3,9 @@
   var root = document.documentElement;
   var btn = document.querySelector(".theme-btn");
   if (!btn) return;
-  var media = window.matchMedia("(prefers-color-scheme: light)");
+  var media = window.matchMedia("(prefers-color-scheme: dark)");
   function current() {
-    return root.dataset.theme || (media.matches ? "light" : "dark");
+    return root.dataset.theme || (media.matches ? "dark" : "light");
   }
   function render() {
     var light = current() === "light";

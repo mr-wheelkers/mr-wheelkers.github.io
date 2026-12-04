@@ -1,10 +1,10 @@
 <header class="site-head">
   <div class="wrap head-row">
-    <a class="brand" href="/"><span class="brand-dot" aria-hidden="true"></span>mr-wheelkers tools</a>
+    <a class="brand" href="/"><svg class="rack" viewBox="0 0 34 22" aria-hidden="true" focusable="false"><rect x="1.0" y="1" width="5" height="20" fill="#F2B416"/><rect x="7.6" y="1" width="5" height="20" fill="#2B66D9"/><rect x="14.2" y="1" width="5" height="20" fill="#C92A74"/><rect x="20.8" y="1" width="5" height="20" fill="#0B7A6F"/><rect x="27.4" y="1" width="5" height="20" fill="#E8692F"/></svg><span>mr-wheelkers tools</span></a>
     <nav class="site-nav" aria-label="Site">
       <ul>
         {%- for t in tools %}
-        <li><a href="/{{ t.slug }}/"{% if tool and tool.slug == t.slug %} aria-current="true"{% endif %}>{{ t.name }}</a></li>
+        <li data-tool="{{ t.slug }}"><a href="/{{ t.slug }}/"{% if tool and tool.slug == t.slug %} aria-current="true"{% endif %}>{{ t.name }}</a></li>
         {%- endfor %}
         <li><a href="{{ site.github }}">GitHub</a></li>
       </ul>
