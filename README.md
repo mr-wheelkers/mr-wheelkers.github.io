@@ -38,14 +38,32 @@ A tool with no GitHub release is left out.
 
 ## Publishing setup
 
-In the repository settings, Pages → Build and deployment → Source must be **GitHub Actions**.
-To rebuild the site as soon as a tool publishes a release, the tool's release workflow can send:
+**Switch the Pages source before merging this site to `main`.** In the repository settings,
+Pages → Build and deployment → Source must be **GitHub Actions**. While it is still "Deploy from a
+branch", a push to `main` makes GitHub publish the repository itself with Jekyll: the README as the
+home page, the design notes under `docs/`, and the source files.
+
+Order for the first rollout:
+
+1. Publish the tool releases the site should show (the site documents each tool's latest release).
+2. Switch the Pages source to GitHub Actions.
+3. Merge to `main`; the workflow builds, checks every internal link and `#heading`, and deploys.
+
+The build fails, and the live site stays as it was, if a tool's docs have a broken internal link or
+the GitHub API cannot be reached.
+
+### Keeping the docs current
+
+The workflow also runs once a day, but **GitHub turns off scheduled workflows in a public
+repository after 60 days without activity** in it. So the dependable trigger is the tool's own
+release: its release workflow should send
 
 ```sh
 gh api repos/mr-wheelkers/mr-wheelkers.github.io/dispatches -f event_type=release-published
 ```
 
-(with a token that may dispatch to this repository).
+with a token allowed to dispatch to this repository. Until a tool does that, re-enable the
+schedule in the Actions tab when GitHub disables it, or run the workflow by hand after a release.
 
 ## Design
 

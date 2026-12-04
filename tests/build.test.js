@@ -5,6 +5,7 @@ import os from "node:os";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { checkLinks } from "../scripts/check-links.mjs";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
 function build(env) {
@@ -39,6 +40,7 @@ test("builds home, landing and docs from a local checkout", () => {
   assert.match(home, /Fixture tagline\./);
   assert.match(b.read("daleq/index.html"), /href="\/daleq\/docs\/install\/"/);
   for (const f of ["index.html", "daleq/index.html", "daleq/docs/use/index.html"]) assert.ok(!b.read(f).includes("undefined"), f);
+  assert.deepEqual(checkLinks(b.out), []);
 });
 
 test("a tool without a checkout is skipped, not broken", () => {
