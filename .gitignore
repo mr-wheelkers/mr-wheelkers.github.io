@@ -2,3 +2,4 @@ node_modules/
 _site/
 _tools/
 .superpowers/
+.DS_Store

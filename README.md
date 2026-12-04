@@ -16,10 +16,10 @@ npm run fetch-tools   # check out each tool at its latest release into _tools/
 npm start             # http://localhost:8080
 ```
 
-To preview docs you are still writing, point a tool at your working checkout instead:
+To preview docs you are still writing, point a tool at your working checkout instead (any path):
 
 ```sh
-TOOL_DALEQ_PATH=../claude-the-daleq npm start
+TOOL_DALEQ_PATH=../daleq npm start
 ```
 
 Pages built that way say "local checkout" instead of a version.
