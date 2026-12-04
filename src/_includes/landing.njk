@@ -1,0 +1,25 @@
+---
+layout: base.njk
+bodyClass: is-landing
+---
+{%- set tool = tools | selectattr("slug", "equalto", toolSlug) | first -%}
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">{{ eyebrow }}</p>
+    <h1 class="display">{{ tool.name }}</h1>
+    <p class="lede">{{ tool.tagline }}</p>
+    <ul class="pills" aria-label="Platforms and form">
+      {%- for x in tool.platforms %}<li class="pill">{{ x }}</li>{% endfor %}
+      {%- for x in tool.kind %}<li class="pill">{{ x }}</li>{% endfor %}
+    </ul>
+    <p class="actions">
+      <a class="btn" href="/{{ tool.slug }}/docs/">Read the docs</a>
+      <a class="more" href="/{{ tool.slug }}/docs/install/">Install</a>
+      <a class="more" href="https://github.com/{{ tool.repo }}">GitHub</a>
+      <span class="status">Latest release: <span class="version">{{ tool.version.label }}</span></span>
+    </p>
+  </div>
+</section>
+<section class="wrap prose landing-body">
+{{ content | safe }}
+</section>

@@ -65,3 +65,9 @@ test("groups then More", () => {
   const t = load();
   assert.deepEqual(t.nav.map((g) => [g.title, g.pages.map((p) => p.slug)]), [["Start", ["", "install"]], ["More", ["use", "agents", "windows"]]]);
 });
+
+test("replace target missing keeps the README section", () => {
+  const t = loadTool({ ...entry, replace: { windows: "windows", use: "no-such-doc" } }, fx("tool"), version);
+  assert.ok(page(t, "use"), "use section kept");
+  assert.ok(page(t, "install").body.includes("[Use](/t/docs/use/)"));
+});

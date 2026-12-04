@@ -1,0 +1,14 @@
+<header class="site-head">
+  <div class="wrap head-row">
+    <a class="brand" href="/"><span class="brand-dot" aria-hidden="true"></span>mr-wheelkers tools</a>
+    <nav class="site-nav" aria-label="Site">
+      <ul>
+        {%- for t in tools %}
+        <li><a href="/{{ t.slug }}/"{% if tool and tool.slug == t.slug %} aria-current="true"{% endif %}>{{ t.name }}</a></li>
+        {%- endfor %}
+        <li><a href="{{ site.github }}">GitHub</a></li>
+      </ul>
+    </nav>
+    {% include "partials/theme-toggle.njk" %}
+  </div>
+</header>
