@@ -39,7 +39,13 @@ test("builds home, landing and docs from a local checkout", () => {
   assert.match(home, /Tools for working with coding agents/);
   assert.match(home, /Fixture tagline\./);
   assert.match(b.read("daleq/index.html"), /href="\/daleq\/docs\/install\/"/);
-  for (const f of ["index.html", "daleq/index.html", "daleq/docs/use/index.html"]) assert.ok(!b.read(f).includes("undefined"), f);
+  const landing = b.read("daleq/index.html");
+  assert.match(landing, /href="\/daleq\/why\/"/);
+  assert.match(landing, /<svg viewBox="0 0 480 424"/); // the loop drawing beside the title
+  const why = b.read("daleq/why/index.html");
+  assert.equal((why.match(/<svg viewBox=/g) ?? []).length, 4);
+  assert.match(why, /data-tool="daleq"/);
+  for (const f of ["index.html", "daleq/index.html", "daleq/why/index.html", "daleq/docs/use/index.html"]) assert.ok(!b.read(f).includes("undefined"), f);
   assert.deepEqual(checkLinks(b.out), []);
 });
 
@@ -49,4 +55,5 @@ test("a tool without a checkout is skipped, not broken", () => {
   assert.ok(b.has("index.html"));
   assert.ok(!b.has("daleq/index.html"));
   assert.ok(!b.has("daleq/docs/index.html"));
+  assert.ok(!b.has("daleq/why/index.html"));
 });

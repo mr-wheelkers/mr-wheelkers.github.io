@@ -1,0 +1,39 @@
+<svg viewBox="0 0 720 312" role="img" aria-labelledby="survive-t survive-d">
+  <title id="survive-t">A session ends; the daleq job does not</title>
+  <desc id="survive-d">Two timelines. Without daleq, a build started in the background of a Claude Code session is killed when the session ends, and its output is lost. With daleq, the build runs as a daleq job past the end of the session, finishes, and leaves its result on disk, where the next session reads it.</desc>
+  <!-- the moment the session ends -->
+  <path class="d-bound" d="M450 24 V262"/>
+  <text class="d-s is-muted" x="450" y="16" text-anchor="middle">rate limit, exit or crash</text>
+
+  <!-- without daleq -->
+  <text class="d-t" x="16" y="78">Without daleq</text>
+  <rect class="d-plate" x="160" y="56" width="290" height="34" rx="6"/>
+  <text class="d-s" x="305" y="78" text-anchor="middle">Claude Code session</text>
+  <rect class="d-soft" x="236" y="100" width="214" height="30" rx="6"/>
+  <text class="d-s" x="343" y="120" text-anchor="middle">background build</text>
+  <path class="d-no" d="M462 109 l12 12 M474 109 l-12 12"/>
+  <text class="d-s is-muted" x="486" y="120">killed with the session,</text>
+  <text class="d-s is-muted" x="486" y="138">its output gone</text>
+
+  <!-- with daleq -->
+  <text class="d-t" x="16" y="196">With daleq</text>
+  <rect class="d-plate" x="160" y="174" width="290" height="34" rx="6"/>
+  <text class="d-s" x="305" y="196" text-anchor="middle">Claude Code session</text>
+  <rect class="d-plate" x="566" y="174" width="140" height="34" rx="6"/>
+  <text class="d-s" x="636" y="196" text-anchor="middle">next session</text>
+  <rect class="d-fill" x="236" y="218" width="270" height="30" rx="6"/>
+  <text class="d-t is-on" x="371" y="238" text-anchor="middle">daleq job</text>
+  <path class="d-ok" d="M514 233 l5 6 l10 -13"/>
+  <path class="d-flow" d="M538 233 H600 Q612 233 612 225 V215"/>
+  <path class="d-pulse" d="M538 233 H600 Q612 233 612 225 V215"/>
+  <path class="d-head" d="M612 208 L605.5 221 L618.5 221 Z"/>
+  <text class="d-m" x="566" y="266">output.log</text>
+  <text class="d-m" x="566" y="282">status.json</text>
+  <text class="d-s is-muted" x="236" y="272">runs on under its own supervisor;</text>
+  <text class="d-s is-muted" x="236" y="290">the result stays on disk for 7 days</text>
+
+  <!-- time -->
+  <path class="d-line" d="M160 302 H700"/>
+  <path class="d-line" d="M700 302 l-8 -4 M700 302 l-8 4"/>
+  <text class="d-s is-muted" x="152" y="306" text-anchor="end">time</text>
+</svg>

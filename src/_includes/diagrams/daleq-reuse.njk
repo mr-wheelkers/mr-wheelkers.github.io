@@ -1,0 +1,44 @@
+<svg viewBox="0 0 760 290" role="img" aria-labelledby="reuse-t reuse-d">
+  <title id="reuse-t">The same command on the same tree is not run twice</title>
+  <desc id="reuse-d">A submitted command gets a key made of the command and a fingerprint of the git tree. If a job with that key succeeded in the last 24 hours, its result comes back at once. Otherwise the command runs under watchdogs and its result is kept. reuse_on narrows the fingerprint to the files a result depends on.</desc>
+  <path class="d-flow" d="M160 145 H183"/>
+  <path class="d-pulse" d="M160 145 H183"/>
+  <path class="d-head" d="M190 145 L177 138.5 L177 151.5 Z"/>
+  <path class="d-flow" d="M370 145 H393"/>
+  <path class="d-pulse" d="M370 145 H393"/>
+  <path class="d-head" d="M400 145 L387 138.5 L387 151.5 Z"/>
+  <path class="d-flow" d="M570 145 H578 Q590 145 590 133 V77 Q590 65 602 65 H603"/>
+  <path class="d-pulse" d="M570 145 H578 Q590 145 590 133 V77 Q590 65 602 65 H603"/>
+  <path class="d-head" d="M610 65 L597 58.5 L597 71.5 Z"/>
+  <path class="d-flow is-dashed" d="M570 145 H578 Q590 145 590 157 V213 Q590 225 602 225 H603"/>
+  <path class="d-head" d="M610 225 L597 218.5 L597 231.5 Z"/>
+  <text class="d-s is-muted" x="582" y="108" text-anchor="end">yes</text>
+  <text class="d-s is-muted" x="582" y="192" text-anchor="end">no</text>
+
+  <rect class="d-plate" x="10" y="110" width="150" height="70" rx="7"/>
+  <text class="d-t" x="85" y="138" text-anchor="middle">submit</text>
+  <text class="d-m" x="85" y="160" text-anchor="middle">go test ./...</text>
+
+  <rect class="d-plate" x="190" y="110" width="180" height="70" rx="7"/>
+  <text class="d-t" x="280" y="133" text-anchor="middle">a key</text>
+  <text class="d-s" x="280" y="152" text-anchor="middle">the command +</text>
+  <text class="d-s" x="280" y="170" text-anchor="middle">a git tree fingerprint</text>
+
+  <rect class="d-soft" x="400" y="110" width="170" height="70" rx="7"/>
+  <text class="d-t" x="485" y="133" text-anchor="middle">seen before?</text>
+  <text class="d-s" x="485" y="152" text-anchor="middle">a success, same key,</text>
+  <text class="d-s" x="485" y="170" text-anchor="middle">in the last 24 h</text>
+
+  <rect class="d-fill" x="610" y="30" width="145" height="70" rx="7"/>
+  <text class="d-t is-on" x="682.5" y="53" text-anchor="middle">reused</text>
+  <text class="d-s is-on" x="682.5" y="73" text-anchor="middle">the earlier result,</text>
+  <text class="d-s is-on" x="682.5" y="90" text-anchor="middle">back at once</text>
+
+  <rect class="d-plate" x="610" y="190" width="145" height="70" rx="7"/>
+  <text class="d-t" x="682.5" y="213" text-anchor="middle">run</text>
+  <text class="d-s" x="682.5" y="233" text-anchor="middle">under watchdogs,</text>
+  <text class="d-s" x="682.5" y="250" text-anchor="middle">result kept</text>
+
+  <text class="d-s is-muted" x="10" y="232">Nothing to declare. To narrow it:</text>
+  <text class="d-m" x="10" y="252">reuse_on = ["**/*.go", "go.mod"]</text>
+</svg>
