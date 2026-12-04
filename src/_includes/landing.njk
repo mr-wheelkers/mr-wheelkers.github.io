@@ -2,7 +2,7 @@
 layout: base.njk
 bodyClass: is-landing
 ---
-{%- set tool = tools | selectattr("slug", "equalto", toolSlug) | first -%}
+{%- set tool = tools | findBy("slug", toolSlug) -%}
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
