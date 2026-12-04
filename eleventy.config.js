@@ -25,7 +25,7 @@ export default function (eleventyConfig) {
     .use(precomputedIds)
     .use(anchor, {
       tabIndex: false,
-      permalink: anchor.permalink.linkAfterHeader({ style: "visually-hidden", assistiveText: (t) => `Link to “${t}”`, visuallyHiddenClass: "sr-only", class: "h-anchor" }),
+      permalink: anchor.permalink.linkAfterHeader({ style: "visually-hidden", assistiveText: (t) => `Link to “${t}”`, visuallyHiddenClass: "sr-only", class: "h-anchor", wrapper: ["<div class=\"h-wrap\">", "</div>"] }),
     });
   eleventyConfig.setLibrary("md", md);
   eleventyConfig.addPlugin(syntaxHighlight);
