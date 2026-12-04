@@ -5,7 +5,7 @@ bodyClass: is-docs
 {%- set tool = item.tool -%}
 {%- set p = item.page -%}
 <div class="wrap docs-grid">
-  <details class="docs-nav" open>
+  <details class="docs-nav">
     <summary>{{ tool.name }} docs</summary>
     <nav aria-label="{{ tool.name }} documentation">
       {%- for g in tool.nav %}

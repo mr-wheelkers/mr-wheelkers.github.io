@@ -9,7 +9,8 @@
   }
   function render() {
     var light = current() === "light";
-    btn.querySelector(".theme-label").textContent = light ? "Dark theme" : "Light theme";
+    btn.querySelector(".theme-word").textContent = light ? "Dark" : "Light";
+    btn.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
   }
   btn.hidden = false;
   render();
