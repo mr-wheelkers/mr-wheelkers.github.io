@@ -6,7 +6,7 @@ Documentation for my public tools, mainly ones for working with coding agents:
 Each tool's docs are rendered from its own repository at its **latest GitHub release**, so the
 repository is the one place they are written. The site is built with [Eleventy](https://www.11ty.dev/)
 and published by GitHub Actions (`.github/workflows/pages.yml`) on every push to `main`, once a day,
-and when a tool repository sends a `release-published` dispatch.
+and when a tool repository sends a `release-published` dispatch. Pull requests run the same tests, build and link check without deploying.
 
 ## Run it locally
 
