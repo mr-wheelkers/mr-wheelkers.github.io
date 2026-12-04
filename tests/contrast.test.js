@@ -17,7 +17,7 @@ const lum = (hex) => {
 };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
-const pairs = [["text", "bg"], ["body", "bg"], ["text-2", "bg"], ["accent", "bg"], ["code", "surface"], ["text-2", "surface"], ["btn-text", "btn"]];
+const pairs = [["ink", "paper"], ["muted", "paper"], ["ink", "panel"], ["muted", "panel"], ["ink", "plate"], ["ink", "code-bg"], ["term-ink", "term-bg"], ["term-muted", "term-bg"]];
 
 for (const theme of ["dark", "light"]) {
   test(`${theme} theme meets AA`, () => {
@@ -31,7 +31,7 @@ for (const theme of ["dark", "light"]) {
   });
 }
 
-test("light tokens agree in both places", () => {
-  const [a, b] = tokens("light");
+test("dark tokens agree in both places", () => {
+  const [a, b] = tokens("dark");
   assert.deepEqual(a, b);
 });

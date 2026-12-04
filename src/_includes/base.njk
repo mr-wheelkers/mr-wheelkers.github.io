@@ -3,9 +3,8 @@
 <head>
 {% include "partials/head.njk" %}
 </head>
-<body class="{{ bodyClass }}">
+<body class="{{ bodyClass }}"{% if toolSlug or item.tool %} data-tool="{{ toolSlug or item.tool.slug }}"{% endif %}>
 <a class="skip" href="#main">Skip to content</a>
-<div class="grain" aria-hidden="true"></div>
 {% include "partials/header.njk" %}
 <main id="main">
 {{ content | safe }}

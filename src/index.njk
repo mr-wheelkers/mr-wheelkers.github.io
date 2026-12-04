@@ -9,11 +9,11 @@ bodyClass: is-home
     <p class="lede">Open-source tools that run on your own machine alongside Claude Code and other coding agents. Each one keeps its state in plain files you can read.</p>
   </div>
 </section>
-<section class="wrap" aria-labelledby="tools-h">
+<section class="wrap tools-band" aria-labelledby="tools-h">
   <h2 id="tools-h" class="section-h">Tools</h2>
   <ul class="cards">
     {%- for t in tools %}
-    <li class="card">
+    <li class="card" data-tool="{{ t.slug }}">
       <h3><a href="/{{ t.slug }}/">{{ t.name }}</a></h3>
       <p>{{ t.tagline }}</p>
       <ul class="pills" aria-label="Platforms and form">
