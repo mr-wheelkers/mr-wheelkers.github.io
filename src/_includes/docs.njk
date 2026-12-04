@@ -1,0 +1,37 @@
+---
+layout: base.njk
+bodyClass: is-docs
+---
+{%- set tool = item.tool -%}
+{%- set p = item.page -%}
+<div class="wrap docs-grid">
+  <details class="docs-nav">
+    <summary>{{ tool.name }} docs</summary>
+    <nav aria-label="{{ tool.name }} documentation">
+      {%- for g in tool.nav %}
+      <p class="nav-group">{{ g.title }}</p>
+      <ul>
+        {%- for np in g.pages %}
+        <li><a href="{{ np.url }}"{% if np.url == p.url %} aria-current="page"{% endif %}>{{ "Overview" if np.slug == "" else np.title }}</a></li>
+        {%- endfor %}
+      </ul>
+      {%- endfor %}
+    </nav>
+  </details>
+  <article class="doc">
+    <p class="eyebrow"><a href="/{{ tool.slug }}/">{{ tool.name }}</a> · <span class="version">{{ tool.version.label }}</span></p>
+    <h1>{{ "Overview" if p.slug == "" else p.title }}</h1>
+    {{ content | safe }}
+    <footer class="doc-foot">
+      Docs for {{ tool.name }} <span class="version">{{ tool.version.label }}</span>{% if tool.version.ref %} (latest release){% endif %} · <a href="{{ p.sourceUrl }}">View source on GitHub</a>
+    </footer>
+  </article>
+  {%- set h3s = [] -%}
+  {%- for h in p.headings %}{% if h.level == 3 %}{% set h3s = (h3s.push(h), h3s) %}{% endif %}{% endfor %}
+  {%- if h3s.length > 1 %}
+  <aside class="toc" aria-label="On this page">
+    <p class="nav-group">On this page</p>
+    <ul>{% for h in h3s %}<li><a href="#{{ h.slug }}">{{ h.text }}</a></li>{% endfor %}</ul>
+  </aside>
+  {%- endif %}
+</div>

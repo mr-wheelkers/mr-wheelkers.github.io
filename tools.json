@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "daleq",
+    "repo": "mr-wheelkers/daleq",
+    "name": "daleq",
+    "tagline": "Run long and waiting commands for coding agents under watchdogs, with results kept on disk.",
+    "platforms": ["macOS", "Linux", "Windows"],
+    "kind": ["Claude Code plugin", "MCP server", "CLI"],
+    "replace": { "plugins": "plugins", "pipelines": "pipelines", "several-machines": "cluster", "windows": "windows" },
+    "groups": [
+      { "title": "Getting started", "pages": ["", "daleq-or-claude-codes-own-background-tasks", "what-you-get", "install", "examples"] },
+      { "title": "Using daleq", "pages": ["use", "job-events-in-the-live-session", "test-guard", "agents", "troubleshooting"] },
+      { "title": "Advanced", "pages": ["plugins", "pipelines", "cluster", "windows", "how-it-works"] },
+      { "title": "Project", "pages": ["what-it-stores-and-privacy", "permissions", "uninstall", "support", "develop", "roadmap", "license"] }
+    ]
+  }
+]

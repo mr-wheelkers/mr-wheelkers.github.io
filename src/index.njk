@@ -1,0 +1,29 @@
+---
+layout: base.njk
+bodyClass: is-home
+---
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Tools by Sviatoslav Kolesnyk</p>
+    <h1 class="display">Tools for working with coding agents</h1>
+    <p class="lede">Open-source tools that run on your own machine alongside Claude Code and other coding agents. Each one keeps its state in plain files you can read.</p>
+  </div>
+</section>
+<section class="wrap" aria-labelledby="tools-h">
+  <h2 id="tools-h" class="section-h">Tools</h2>
+  <ul class="cards">
+    {%- for t in tools %}
+    <li class="card">
+      <h3><a href="/{{ t.slug }}/">{{ t.name }}</a></h3>
+      <p>{{ t.tagline }}</p>
+      <ul class="pills" aria-label="Platforms and form">
+        {%- for x in t.platforms %}<li class="pill">{{ x }}</li>{% endfor %}
+        {%- for x in t.kind %}<li class="pill">{{ x }}</li>{% endfor %}
+      </ul>
+      <p class="card-links"><a class="more" href="/{{ t.slug }}/docs/">Docs</a> <a class="more" href="https://github.com/{{ t.repo }}">GitHub</a> <span class="status version">{{ t.version.label }}</span></p>
+    </li>
+    {%- else %}
+    <li class="card"><p>No public tool has a release yet.</p></li>
+    {%- endfor %}
+  </ul>
+</section>
