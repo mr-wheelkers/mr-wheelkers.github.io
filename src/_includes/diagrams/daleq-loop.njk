@@ -1,0 +1,42 @@
+<svg viewBox="0 0 480 424" role="img" aria-labelledby="loop-t loop-d">
+  <title id="loop-t">The daleq loop: submit, watchdogs, a result kept on disk</title>
+  <desc id="loop-d">Claude Code submits a command to the daleq daemon and gets a job id at once. The daemon starts one detached supervisor per job. The supervisor runs the command in its own process group under watchdogs and writes output and outcome to the job&#x27;s folder on disk. Claude Code waits in bounded steps and finds the result there, also after a pause.</desc>
+  <path class="d-flow" d="M200.0 52.0 L273.0 52.0"/>
+  <path class="d-pulse" d="M200.0 52.0 L273.0 52.0"/>
+  <path class="d-flow" d="M370.0 80.0 L370.0 163.0"/>
+  <path class="d-pulse" d="M370.0 80.0 L370.0 163.0"/>
+  <path class="d-flow" d="M370.0 226.0 L370.0 283.0"/>
+  <path class="d-pulse" d="M370.0 226.0 L370.0 283.0"/>
+  <path class="d-flow" d="M280.0 198.0 L142.0 198.0 Q130.0 198.0 130.0 210.0 L130.0 283.0"/>
+  <path class="d-pulse" d="M280.0 198.0 L142.0 198.0 Q130.0 198.0 130.0 210.0 L130.0 283.0"/>
+  <path class="d-flow" d="M60.0 290.0 L60.0 87.0"/>
+  <path class="d-pulse" d="M60.0 290.0 L60.0 87.0"/>
+  <rect class="d-plate" x="20" y="24" width="180" height="56" rx="7"/>
+  <text class="d-t" x="110.0" y="57.5" text-anchor="middle">Claude Code</text>
+  <rect class="d-fill" x="280" y="24" width="180" height="56" rx="7"/>
+  <text class="d-t is-on" x="370.0" y="49.0" text-anchor="middle">daleq daemon</text>
+  <text class="d-s is-on" x="370.0" y="67.0" text-anchor="middle">queue, pools, locks</text>
+  <rect class="d-plate" x="280" y="170" width="180" height="56" rx="7"/>
+  <text class="d-t" x="370.0" y="195.0" text-anchor="middle">supervisor</text>
+  <text class="d-s" x="370.0" y="213.0" text-anchor="middle">one per job, detached</text>
+  <rect class="d-bound" x="268" y="290" width="204" height="110" rx="10"/>
+  <text class="d-s is-muted" x="370" y="311" text-anchor="middle">its own process group</text>
+  <rect class="d-plate" x="290" y="322" width="160" height="56" rx="7"/>
+  <text class="d-t" x="370.0" y="355.5" text-anchor="middle">your command</text>
+  <rect class="d-plate" x="20" y="290" width="180" height="110" rx="7"/>
+  <text class="d-t" x="36" y="316" text-anchor="start">jobs/&lt;id&gt;/</text>
+  <text class="d-m" x="36" y="340" text-anchor="start">job.json</text>
+  <text class="d-m" x="36" y="359" text-anchor="start">status.json</text>
+  <text class="d-m" x="36" y="378" text-anchor="start">output.log</text>
+  <text class="d-s" x="388" y="260" text-anchor="start">watchdogs</text>
+  <path class="d-head" d="M280.0 52.0 L267.0 58.5 L267.0 45.5 Z"/>
+  <path class="d-head" d="M370.0 170.0 L363.5 157.0 L376.5 157.0 Z"/>
+  <path class="d-head" d="M370.0 290.0 L363.5 277.0 L376.5 277.0 Z"/>
+  <path class="d-head" d="M130.0 290.0 L123.5 277.0 L136.5 277.0 Z"/>
+  <path class="d-head" d="M60.0 80.0 L66.5 93.0 L53.5 93.0 Z"/>
+  <g class="d-num"><circle cx="238" cy="52" r="11.5"/><text x="238" y="56.6" text-anchor="middle">1</text></g>
+  <g class="d-num"><circle cx="370" cy="122" r="11.5"/><text x="370" y="126.6" text-anchor="middle">2</text></g>
+  <g class="d-num"><circle cx="370" cy="255" r="11.5"/><text x="370" y="259.6" text-anchor="middle">3</text></g>
+  <g class="d-num"><circle cx="200" cy="198" r="11.5"/><text x="200" y="202.6" text-anchor="middle">4</text></g>
+  <g class="d-num"><circle cx="60" cy="180" r="11.5"/><text x="60" y="184.6" text-anchor="middle">5</text></g>
+</svg>

@@ -4,7 +4,8 @@ bodyClass: is-landing
 ---
 {%- set tool = tools | selectattr("slug", "equalto", toolSlug) | first -%}
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap hero-grid">
+    <div>
     <p class="eyebrow">{{ eyebrow }}</p>
     <h1 class="display">{{ tool.name }}</h1>
     <p class="lede">{{ tool.tagline }}</p>
@@ -14,10 +15,19 @@ bodyClass: is-landing
     </ul>
     <p class="actions">
       <a class="btn" href="/{{ tool.slug }}/docs/">Read the docs</a>
+      {%- if why %}
+      <a class="more" href="/{{ tool.slug }}/why/">Why {{ tool.name }}</a>
+      {%- endif %}
       <a class="more" href="/{{ tool.slug }}/docs/install/">Install</a>
       <a class="more" href="https://github.com/{{ tool.repo }}">GitHub</a>
       <span class="status">Latest release: <span class="version">{{ tool.version.label }}</span></span>
     </p>
+    </div>
+    {%- if diagram %}
+    <figure class="hero-figure">
+      {% include diagram %}
+    </figure>
+    {%- endif %}
   </div>
 </section>
 <section class="wrap prose landing-body">

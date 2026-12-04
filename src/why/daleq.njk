@@ -1,0 +1,100 @@
+---
+toolSlug: daleq
+title: Why daleq · run long commands for coding agents
+description: Why daleq exists, with drawings - results that outlive the session, watchdogs for hangs, no second run on an unchanged tree, and one queue for the machine.
+---
+{%- set tool = tools | selectattr("slug", "equalto", toolSlug) | first -%}
+{#- A link to a docs page, or plain text where this release's docs have no such page. -#}
+{%- macro doc(slug, text) -%}
+{%- set p = (tool.pages or []) | selectattr("slug", "equalto", slug) | first -%}
+{%- if p %}<a href="{{ p.url }}">{{ text }}</a>{% else %}{{ text }}{% endif -%}
+{%- endmacro -%}
+{%- if tool %}
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow"><a href="/{{ tool.slug }}/">{{ tool.name }}</a></p>
+    <h1 class="display">Why daleq</h1>
+    <p class="lede">Coding agents hang on long commands. A build ties up the session, a pause or a crash loses the result, and a process that never ends blocks the agent for good. daleq runs those commands for the agent instead.</p>
+    <p class="actions">
+      <a class="btn" href="/{{ tool.slug }}/docs/install/">Install</a>
+      <a class="more" href="/{{ tool.slug }}/docs/">Read the docs</a>
+    </p>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="survive">
+  <div class="wrap prose">
+    <p class="reason-no">1</p>
+    <h2 id="survive">The result outlives the session</h2>
+    <p>A background task in a coding agent lives and dies with the session. Hit a rate limit, close the terminal or crash, and a 20-minute build goes with it.</p>
+    <p>daleq hands the agent a job id at once and runs the command under its own supervisor, detached from both the agent and the daemon. Output and outcome go to the job's folder on disk and stay there for 7 days, so the next session reads the result instead of starting again.</p>
+    <figure class="figure">
+      {% include "diagrams/daleq-survive.njk" %}
+      <figcaption>The job keeps running after the session ends; the next session finds its result on disk.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="hangs">
+  <div class="wrap prose">
+    <p class="reason-no">2</p>
+    <h2 id="hangs">A hang is killed, not waited on</h2>
+    <p>An agent cannot tell a slow command from a stuck one. It waits, polls with <code>sleep</code> and spends turns doing it.</p>
+    <p>daleq decides with watchdogs, and no model is asked. A job that prints nothing for 10 minutes is killed as hung, with its whole process tree. A wall clock stops anything that runs too long (30 minutes by default). A regex on the output fails a job the moment it shows a fatal error (<code>fail_on</code>), and a regex or a probe of a URL, a port or a command marks a server ready (<code>ready_on</code>, <code>ready_http</code>, <code>ready_tcp</code>, <code>ready_cmd</code>).</p>
+    <figure class="figure">
+      {% include "diagrams/daleq-watchdogs.njk" %}
+      <figcaption>Each row is one job's output over time, and the watchdog that ends it or marks it ready.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="reuse">
+  <div class="wrap prose">
+    <p class="reason-no">3</p>
+    <h2 id="reuse">The same build is not run twice</h2>
+    <p>Agents ask for the same build and tests again and again: after a pause, in a new session, or just to be sure. On a tree that has not changed, the answer is the same.</p>
+    <p>Each job has a key made of the command and a fingerprint of the git tree. Submit it again within 24 hours of a success and daleq returns the earlier result at once, or attaches to the job if it is still running. There is no build graph to write. Where a result depends on only some files, <code>reuse_on</code> names them.</p>
+    <figure class="figure">
+      {% include "diagrams/daleq-reuse.njk" %}
+      <figcaption>A second submit on an unchanged tree gets the first result back.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="queue">
+  <div class="wrap prose">
+    <p class="reason-no">4</p>
+    <h2 id="queue">One machine, one queue</h2>
+    <p>Two sessions in two worktrees each start a full build, and the machine grinds through both at half speed. Two agents reach for the one iOS simulator, and both runs fail.</p>
+    <p>daleq keeps one queue for the machine. CPU jobs share a budget of the machine's cores, by weight, and small jobs back-fill around a big one. Priorities rise while a job waits, so nothing starves, and named locks keep two <code>npm install</code>s out of the same <code>node_modules</code>. Simulators and other devices are leased from pools, and a slot left in a bad state is healed before anyone reuses it. The same queue can span {{ doc("several-machines", "several machines") }}.</p>
+    <figure class="figure">
+      {% include "diagrams/daleq-queue.njk" %}
+      <figcaption>Every session and terminal submits to the same daemon, which shares out the cores and the devices.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="hook">
+  <div class="wrap prose">
+    <p class="reason-no">5</p>
+    <h2 id="hook">Guard rails for unattended work</h2>
+    <ul>
+      <li><strong>A hook</strong> turns away commands that never end or only wait (<code>tail -f</code>, watch modes, long <code>sleep</code>s, polling loops) before they start, and points the agent to daleq. A plain dev server command it starts as a daleq job itself. It reads the command as a shell would, so a commit message that mentions <code>sleep 5</code> passes.</li>
+      <li><strong>A verify gate</strong>, if the project asks for one: the agent may not stop while the project's own test task fails.</li>
+      <li><strong>A {{ doc("test-guard", "test guard") }}</strong>, off until a project turns it on: the agent cannot edit, skip or delete the tests that were already there.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="not">
+  <div class="wrap prose">
+    <h2 id="not">When you don't need it</h2>
+    <p>Claude Code runs commands in the background by itself, with nothing to install. For a quick build, a dev server for the next ten minutes or a log to watch while you are in the session, its own tools are the better fit.</p>
+    <p>daleq is for the rest: a result that must outlive the session, a command that may hang without output, several sessions sharing the machine's cores or one simulator, and the same build asked for again and again. Both can be installed together. The {{ doc("daleq-or-claude-codes-own-background-tasks", "side-by-side comparison") }} goes point by point.</p>
+    <p class="actions">
+      <a class="btn" href="/{{ tool.slug }}/docs/install/">Install daleq</a>
+      <a class="more" href="https://github.com/{{ tool.repo }}">GitHub</a>
+    </p>
+  </div>
+</section>
+{%- endif %}
