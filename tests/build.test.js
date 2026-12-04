@@ -27,6 +27,7 @@ test("builds home, landing and docs from a local checkout", () => {
   const use = b.read("daleq/docs/use/index.html");
   assert.match(use, /id="verify-gate"/);
   assert.match(use, /aria-current="page"/);
+  assert.match(use, /class="nav-why"><li><a href="\/daleq\/why\/">Why daleq</);
   assert.match(use, /<details class="docs-nav">/); // collapsed by default: narrow screens show content first
   assert.match(use, /local checkout/);
   assert.match(use, /View source on GitHub/);

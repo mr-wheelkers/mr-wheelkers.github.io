@@ -8,6 +8,10 @@ bodyClass: is-docs
   <details class="docs-nav">
     <summary>{{ tool.name }} docs</summary>
     <nav aria-label="{{ tool.name }} documentation">
+      {%- set why = collections.all | findBy("url", "/" + tool.slug + "/why/") %}
+      {%- if why %}
+      <ul class="nav-why"><li><a href="{{ why.url }}">Why {{ tool.name }}</a></li></ul>
+      {%- endif %}
       {%- for g in tool.nav %}
       <p class="nav-group">{{ g.title }}</p>
       <ul>

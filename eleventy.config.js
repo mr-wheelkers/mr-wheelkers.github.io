@@ -29,6 +29,8 @@ export default function (eleventyConfig) {
     });
   eleventyConfig.setLibrary("md", md);
   eleventyConfig.addPlugin(syntaxHighlight);
+  // Nunjucks' selectattr takes no test ("equalto" is ignored), so look items up with this.
+  eleventyConfig.addFilter("findBy", (items, key, value) => (items ?? []).find((x) => x?.[key] === value));
   eleventyConfig.addFilter("md", (body, headings) => md.render(body ?? "", { headings: headings ?? [] }));
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets", "src/.nojekyll": ".nojekyll" });
   eleventyConfig.addWatchTarget("./lib/");
