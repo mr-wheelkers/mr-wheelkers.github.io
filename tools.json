@@ -69,7 +69,7 @@
     "slug": "simq",
     "repo": "mr-wheelkers/simq",
     "name": "simq",
-    "tagline": "A queue for iOS simulator tests: an always-on harness with warm DerivedData and a pool of simulators runs every session's tests and hands back the result.",
+    "tagline": "A queue for iPhone, iPad and Apple Watch simulator tests: an always-on harness with warm DerivedData and a pool of simulators runs every session's tests and hands back the result.",
     "platforms": [
       "macOS"
     ],

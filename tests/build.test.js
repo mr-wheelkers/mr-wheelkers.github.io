@@ -50,6 +50,18 @@ test("builds home, landing and docs from a local checkout", () => {
   assert.deepEqual(checkLinks(b.out), []);
 });
 
+test("simq gets a landing page with its diagram, docs and a home card", () => {
+  const b = build({ TOOL_SIMQ_PATH: "tests/fixtures/tool" });
+  for (const f of ["simq/index.html", "simq/docs/index.html", "simq/docs/install/index.html"]) assert.ok(b.has(f), f);
+  const landing = b.read("simq/index.html");
+  assert.match(landing, /data-tool="simq"/);
+  assert.match(landing, /<title id="simq-t">/);
+  assert.match(landing, /href="\/simq\/docs\/install\/"/);
+  assert.match(b.read("index.html"), /data-tool="simq"/);
+  assert.ok(!b.has("simq/why/index.html"), "simq has no why page");
+  for (const f of ["index.html", "simq/index.html"]) assert.ok(!b.read(f).includes("undefined"), f);
+});
+
 test("a tool without a checkout is skipped, not broken", () => {
   const empty = fs.mkdtempSync(path.join(os.tmpdir(), "tools-"));
   const b = build({ TOOL_DALEQ_PATH: "", TOOLS_DIR: empty });

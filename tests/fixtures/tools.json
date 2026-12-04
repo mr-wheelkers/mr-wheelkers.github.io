@@ -4,9 +4,50 @@
     "repo": "o/t",
     "name": "daleq",
     "tagline": "Fixture tagline.",
-    "platforms": ["macOS"],
-    "kind": ["CLI"],
-    "replace": { "windows": "windows", "gone": "missing-doc" },
-    "groups": [{ "title": "Start", "pages": ["", "install", "use"] }]
+    "platforms": [
+      "macOS"
+    ],
+    "kind": [
+      "CLI"
+    ],
+    "replace": {
+      "windows": "windows",
+      "gone": "missing-doc"
+    },
+    "groups": [
+      {
+        "title": "Start",
+        "pages": [
+          "",
+          "install",
+          "use"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "simq",
+    "repo": "o/s",
+    "name": "simq",
+    "tagline": "Fixture simq tagline.",
+    "platforms": [
+      "macOS"
+    ],
+    "kind": [
+      "CLI"
+    ],
+    "groups": [
+      {
+        "title": "Start",
+        "pages": [
+          "",
+          "install",
+          "use"
+        ]
+      }
+    ],
+    "replace": {
+      "windows": "windows"
+    }
   }
 ]
