@@ -1,0 +1,16 @@
+{
+  "name": "mr-wheelkers-tools-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "eleventy",
+    "start": "eleventy --serve",
+    "test": "node --test \"tests/**/*.test.js\"",
+    "fetch-tools": "node scripts/fetch-tools.mjs"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-plugin-syntaxhighlight": "^5.0.2",
+    "markdown-it-anchor": "^10.1.0"
+  }
+}
