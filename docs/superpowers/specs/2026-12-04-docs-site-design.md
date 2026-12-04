@@ -106,7 +106,7 @@ For daleq today: the README's 20 H2 sections plus 5 files in `docs/`.
 - Sending `release-published` from daleq's release workflow is a follow-up in that repo, not part
   of this work; the daily schedule covers it until then (a new release shows within a day).
 - Local: `npm start` runs Eleventy's dev server against a local checkout path
-  (`TOOL_DALEQ_PATH=../claude-the-daleq npm start`) so docs can be previewed before pushing.
+  (`TOOL_DALEQ_PATH=../daleq npm start`) so docs can be previewed before pushing.
 
 ### Look (from the "skolesnyk.com — website design" canvas, green night direction)
 
