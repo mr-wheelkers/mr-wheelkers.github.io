@@ -3,10 +3,10 @@ toolSlug: daleq
 title: Why daleq · run long commands for coding agents
 description: Why daleq exists, with drawings - results that outlive the session, watchdogs for hangs, no second run on an unchanged tree, and one queue for the machine.
 ---
-{%- set tool = tools | selectattr("slug", "equalto", toolSlug) | first -%}
+{%- set tool = tools | findBy("slug", toolSlug) -%}
 {#- A link to a docs page, or plain text where this release's docs have no such page. -#}
 {%- macro doc(slug, text) -%}
-{%- set p = (tool.pages or []) | selectattr("slug", "equalto", slug) | first -%}
+{%- set p = tool.pages | findBy("slug", slug) -%}
 {%- if p %}<a href="{{ p.url }}">{{ text }}</a>{% else %}{{ text }}{% endif -%}
 {%- endmacro -%}
 {%- if tool %}
@@ -66,7 +66,7 @@ description: Why daleq exists, with drawings - results that outlive the session,
     <p class="reason-no">4</p>
     <h2 id="queue">One machine, one queue</h2>
     <p>Two sessions in two worktrees each start a full build, and the machine grinds through both at half speed. Two agents reach for the one iOS simulator, and both runs fail.</p>
-    <p>daleq keeps one queue for the machine. CPU jobs share a budget of the machine's cores, by weight, and small jobs back-fill around a big one. Priorities rise while a job waits, so nothing starves, and named locks keep two <code>npm install</code>s out of the same <code>node_modules</code>. Simulators and other devices are leased from pools, and a slot left in a bad state is healed before anyone reuses it. The same queue can span {{ doc("several-machines", "several machines") }}.</p>
+    <p>daleq keeps one queue for the machine. CPU jobs share a budget of the machine's cores, by weight, and small jobs back-fill around a big one. Priorities rise while a job waits, so nothing starves, and named locks keep two <code>npm install</code>s out of the same <code>node_modules</code>. Simulators and other devices are leased from pools, and a slot left in a bad state is healed before anyone reuses it. The same queue can span {{ doc("cluster", "several machines") }}.</p>
     <figure class="figure">
       {% include "diagrams/daleq-queue.njk" %}
       <figcaption>Every session and terminal submits to the same daemon, which shares out the cores and the devices.</figcaption>
