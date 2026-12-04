@@ -1,0 +1,50 @@
+<svg viewBox="0 0 480 400" role="img" aria-labelledby="simq-t simq-d">
+  <title id="simq-t">The simq queue: sessions submit, a worker per simulator builds and tests, the result comes back</title>
+  <desc id="simq-d">A Claude Code session submits a test run to the simq broker, which keeps the queue on disk. A worker claims it: one worker per simulator, for iPhone, iPad and Apple Watch pools. The worker builds into the project's warm DerivedData, skipping the build when nothing changed, runs the tests on its own simulator and reports the result: pass and fail counts and an exit code, which the waiting session reads.</desc>
+  <path class="d-flow" d="M200.0 52.0 L273.0 52.0"/>
+  <path class="d-pulse" d="M200.0 52.0 L273.0 52.0"/>
+  <path class="d-flow" d="M370.0 80.0 L370.0 123.0"/>
+  <path class="d-pulse" d="M370.0 80.0 L370.0 123.0"/>
+  <path class="d-flow" d="M268.0 330.0 L207.0 330.0"/>
+  <path class="d-pulse" d="M268.0 330.0 L207.0 330.0"/>
+  <path class="d-flow" d="M268.0 180.0 L207.0 180.0"/>
+  <path class="d-pulse" d="M268.0 180.0 L207.0 180.0"/>
+  <path class="d-flow" d="M110.0 140.0 L110.0 87.0"/>
+  <path class="d-pulse" d="M110.0 140.0 L110.0 87.0"/>
+  <rect class="d-plate" x="20" y="24" width="180" height="56" rx="7"/>
+  <text class="d-t" x="110.0" y="49.0" text-anchor="middle">Claude Code</text>
+  <text class="d-s" x="110.0" y="67.0" text-anchor="middle">any session</text>
+  <rect class="d-fill" x="280" y="24" width="180" height="56" rx="7"/>
+  <text class="d-t is-on" x="370.0" y="49.0" text-anchor="middle">simq broker</text>
+  <text class="d-s is-on" x="370.0" y="67.0" text-anchor="middle">queue on disk</text>
+  <rect class="d-bound" x="268" y="130" width="204" height="250" rx="10"/>
+  <text class="d-s is-muted" x="370" y="151" text-anchor="middle">a worker per simulator</text>
+  <rect class="d-plate" x="290" y="162" width="160" height="52" rx="7"/>
+  <text class="d-t" x="370.0" y="185.0" text-anchor="middle">iPhone</text>
+  <text class="d-m" x="370.0" y="203.0" text-anchor="middle">simq-1</text>
+  <rect class="d-plate" x="290" y="226" width="160" height="52" rx="7"/>
+  <text class="d-t" x="370.0" y="249.0" text-anchor="middle">iPad</text>
+  <text class="d-m" x="370.0" y="267.0" text-anchor="middle">simq-ipad-1</text>
+  <rect class="d-plate" x="290" y="290" width="160" height="52" rx="7"/>
+  <text class="d-t" x="370.0" y="313.0" text-anchor="middle">Apple Watch</text>
+  <text class="d-m" x="370.0" y="331.0" text-anchor="middle">simq-watch-1</text>
+  <text class="d-s is-muted" x="370" y="367" text-anchor="middle">timeouts, self-healing</text>
+  <rect class="d-plate" x="20" y="140" width="180" height="80" rx="7"/>
+  <text class="d-t" x="36" y="166" text-anchor="start">result</text>
+  <text class="d-m" x="36" y="190" text-anchor="start">228 passed</text>
+  <text class="d-m" x="36" y="209" text-anchor="start">exit 0</text>
+  <rect class="d-plate" x="20" y="290" width="180" height="80" rx="7"/>
+  <text class="d-t" x="110.0" y="317.0" text-anchor="middle">DerivedData</text>
+  <text class="d-s" x="110.0" y="339.0" text-anchor="middle">warm, per project</text>
+  <text class="d-s" x="110.0" y="357.0" text-anchor="middle">no build if unchanged</text>
+  <path class="d-head" d="M280.0 52.0 L267.0 58.5 L267.0 45.5 Z"/>
+  <path class="d-head" d="M370.0 130.0 L363.5 117.0 L376.5 117.0 Z"/>
+  <path class="d-head" d="M200.0 330.0 L213.0 323.5 L213.0 336.5 Z"/>
+  <path class="d-head" d="M200.0 180.0 L213.0 173.5 L213.0 186.5 Z"/>
+  <path class="d-head" d="M110.0 80.0 L116.5 93.0 L103.5 93.0 Z"/>
+  <g class="d-num"><circle cx="238" cy="52" r="11.5"/><text x="238" y="56.6" text-anchor="middle">1</text></g>
+  <g class="d-num"><circle cx="370" cy="103" r="11.5"/><text x="370" y="107.6" text-anchor="middle">2</text></g>
+  <g class="d-num"><circle cx="234" cy="330" r="11.5"/><text x="234" y="334.6" text-anchor="middle">3</text></g>
+  <g class="d-num"><circle cx="234" cy="180" r="11.5"/><text x="234" y="184.6" text-anchor="middle">4</text></g>
+  <g class="d-num"><circle cx="110" cy="113" r="11.5"/><text x="110" y="117.6" text-anchor="middle">5</text></g>
+</svg>
