@@ -104,6 +104,7 @@
       {
         "title": "Project",
         "pages": [
+          "privacy",
           "documentation",
           "develop",
           "status",
